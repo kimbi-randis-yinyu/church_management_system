@@ -1,0 +1,48 @@
+{
+  "id": "./",
+  "name": "Shepherdex — Church Website & Management",
+  "short_name": "Shepherdex",
+  "description": "A connected church website and management system for communities worldwide.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#07101f",
+  "theme_color": "#07101f",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["productivity", "lifestyle", "religion", "business"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/shepherdex-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Sign In",
+      "short_name": "Login",
+      "description": "Sign in to the management panel",
+      "url": "./login.html",
+      "icons": [{ "src": "icons/shepherdex-app-icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Visitor Registration",
+      "short_name": "Visit",
+      "description": "Register as a visitor",
+      "url": "./visit.html",
+      "icons": [{ "src": "icons/shepherdex-app-icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Dashboard",
+      "short_name": "Admin",
+      "description": "Open the church dashboard",
+      "url": "./admin/dashboard.html",
+      "icons": [{ "src": "icons/shepherdex-app-icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function(){var t=localStorage.getItem('shepherdex_theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contact — Shepherdex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#343a40" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" type="image/svg+xml" href="icons/shepherdex-app-icon.svg" sizes="any" />
+  <link rel="apple-touch-icon" href="icons/shepherdex-logo.jpg" />
+
+</head>
+<body style="display:flex;flex-direction:column;min-height:100vh;">
+  <header class="public-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="icons/shepherdex-logo.jpg" class="brand-logo" alt="Shepherdex" />
+      </a>
+      <nav class="nav-desktop">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="ministries.html">Ministries</a>
+        <a href="events.html">Events</a><a href="sermons.html">Sermons</a><a href="contact.html" class="active">Contact</a><a href="visit.html">Visit Us</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" data-theme-icon title="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="ministries.html">Ministries</a>
+      <a href="events.html">Events</a><a href="sermons.html">Sermons</a><a href="contact.html">Contact</a><a href="visit.html">Visit Us</a>
+    </div>
+  </header>
+  <main style="flex:1;">
+    <div class="container" style="padding:3rem 1.25rem;">
+      <div class="page-header"><h1>Contact</h1><p>We would love to hear from you.</p></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;">
+        <div class="card" style="padding:1.5rem;">
+          <p style="margin-bottom:1rem;"><strong>Location</strong><br><span style="color:var(--gray-600);font-size:0.875rem;">Serving communities worldwide</span></p>
+          <p style="color:var(--gray-600);font-size:0.875rem;">Local contact details and gathering schedules are provided by each community.</p>
+        </div>
+        <div class="card" style="padding:1.5rem;">
+          <form onsubmit="showUnavailableForm(event)" data-unavailable-message="The contact service is not configured. Your message was not sent.">
+            <div class="form-group"><label class="form-label">Full name *</label><input class="form-input" required /></div>
+            <div class="form-group"><label class="form-label">Email *</label><input class="form-input" type="email" required /></div>
+            <div class="form-group"><label class="form-label">Message *</label><textarea class="form-textarea" rows="4" required></textarea></div>
+            <p class="form-error" data-form-message role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary">Send message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="public-footer"><div class="container"><div class="footer-bottom">© 2026 Shepherdex</div></div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

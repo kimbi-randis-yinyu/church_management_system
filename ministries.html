@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function(){var t=localStorage.getItem('shepherdex_theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ministries — Shepherdex</title>
+  <meta name="description" content="Explore ministry opportunities and ways to serve in your church community." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#343a40" />
+  <link rel="icon" type="image/svg+xml" href="icons/shepherdex-app-icon.svg" sizes="any" />
+  <link rel="apple-touch-icon" href="icons/shepherdex-logo.jpg" />
+</head>
+<body style="display:flex;flex-direction:column;min-height:100vh;">
+  <header class="public-header">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="icons/shepherdex-logo.jpg" class="brand-logo" alt="Shepherdex" /></a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="ministries.html" class="active">Ministries</a>
+        <a href="events.html">Events</a><a href="sermons.html">Sermons</a><a href="contact.html">Contact</a><a href="visit.html">Visit Us</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" data-theme-icon title="Toggle theme"></button>
+        <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-controls="mobileNav" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="ministries.html" class="active">Ministries</a>
+      <a href="events.html">Events</a><a href="sermons.html">Sermons</a><a href="contact.html">Contact</a><a href="visit.html">Visit Us</a>
+    </nav>
+  </header>
+  <main style="flex:1;">
+    <div class="container" style="padding:3rem 1.25rem;">
+      <div class="page-header"><h1>Ministries</h1><p>Find ways to connect and serve in your church community.</p></div>
+      <div class="card"><div class="state-box"><h2>No ministries available</h2><p>Ministry information will appear here when published by a community.</p></div></div>
+    </div>
+  </main>
+  <footer class="public-footer"><div class="container"><div class="footer-bottom">© 2026 Shepherdex Worldwide</div></div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

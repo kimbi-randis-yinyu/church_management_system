@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function(){var t=localStorage.getItem('shepherdex_theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Data Analysis — Shepherdex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#343a40" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="../icons/shepherdex-app-icon.svg" sizes="any" />
+  <link rel="apple-touch-icon" href="../icons/shepherdex-logo.jpg" />
+</head>
+<body class="admin-body" onload="requireAuth()">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="../icons/shepherdex-logo.jpg" class="sidebar-brand" alt="Shepherdex" />
+      <button class="btn btn-ghost show-mobile" onclick="toggleSidebar()" style="margin-left:auto;color:var(--sidebar-text);padding:0.25rem;" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-group"><div class="nav-group-title">Overview</div>
+        <a href="dashboard.html" class="nav-link ">Dashboard</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">People</div>
+        <a href="members.html" class="nav-link ">Members</a>
+        <a href="visitors.html" class="nav-link ">Visitors</a>
+        <a href="church-card.html" class="nav-link ">Church Card</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">Church Life</div>
+        <a href="events.html" class="nav-link ">Events</a>
+        <a href="ministries.html" class="nav-link ">Ministries</a>
+        <a href="tasks.html" class="nav-link ">Tasks</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">Pastoral</div>
+        <a href="prayer.html" class="nav-link ">Prayer Requests</a>
+        <a href="pastoral.html" class="nav-link ">Pastoral Care</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">Finance & Trust</div>
+        <a href="accountability.html" class="nav-link ">Accountability</a>
+        <a href="audit.html" class="nav-link ">Audit Log</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">Knowledge</div>
+        <a href="archives.html" class="nav-link ">Archives</a>
+        <a href="intelligence.html" class="nav-link active">Data Analysis</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">Admin</div>
+        <a href="communication.html" class="nav-link ">Communication</a>
+        <a href="settings.html" class="nav-link ">Settings</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="church">Shepherdex Worldwide</div>
+      <div id="userName">Admin</div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>  <div class="admin-main">
+    <header class="admin-header">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button class="btn btn-ghost show-mobile" onclick="toggleSidebar()" style="padding:0.5rem;" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <span class="hide-mobile" style="font-size:0.875rem;color:var(--text-muted);">Data Analysis</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.5rem;">
+        <button class="btn btn-ghost btn-sm" onclick="toggleLang()" id="langBtn">EN</button>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" data-theme-icon title="Toggle theme"></button>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
+      </div>
+    </header>
+    <main class="admin-content">
+
+      <div class="page-header">
+        <h1>Data Analysis</h1>
+        <p>A quick view of church activity indicators and their source modules.</p>
+      </div>
+      <div class="analysis-note">
+        Reporting is not connected to saved records yet. Do not rely on these figures.
+      </div>
+
+      <section class="analysis-grid" aria-label="Church activity summary">
+        <article class="card analysis-card">
+          <div class="stat-label">Active members</div>
+          <div class="stat-value">—</div>
+          <div class="stat-change">Not connected</div>
+          <p class="analysis-source">Source: Dashboard · monthly change as displayed</p>
+        </article>
+        <article class="card analysis-card">
+          <div class="stat-label">New visitors</div>
+          <div class="stat-value">—</div>
+          <div class="stat-change">Not connected</div>
+          <p class="analysis-source">Source: Visitors · rolling 30-day count</p>
+        </article>
+        <article class="card analysis-card">
+          <div class="stat-label">Upcoming events</div>
+          <div class="stat-value">—</div>
+          <div class="stat-change">Not connected</div>
+          <p class="analysis-source">Source: Events · next 14 days</p>
+        </article>
+        <article class="card analysis-card">
+          <div class="stat-label">Open prayer requests</div>
+          <div class="stat-value">—</div>
+          <div class="stat-change">Not connected</div>
+          <p class="analysis-source">Source: Prayer Requests · current open items</p>
+        </article>
+      </section>
+
+      <div class="analysis-detail-grid">
+        <section class="card">
+          <div class="card-header"><h2 class="card-title">Visitor follow-up snapshot</h2></div>
+          <div class="card-body">
+            <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:1rem;">
+              Current visitor follow-up status.
+            </p>
+            <div class="table-wrapper">
+              <table class="analysis-table">
+                <thead><tr><th>Status</th><th>Visible records</th><th>Share</th></tr></thead>
+                <tbody>
+                  <tr><td colspan="3" class="state-box">No report data available.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-header"><h2 class="card-title">Metric definitions</h2></div>
+          <div class="card-body">
+            <div class="table-wrapper">
+              <table>
+                <thead><tr><th>Indicator</th><th>Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td>Active members</td><td>Dashboard member total</td></tr>
+                  <tr><td>New visitors</td><td>Visitor count over the last 30 days</td></tr>
+                  <tr><td>Upcoming events</td><td>Events scheduled within 14 days</td></tr>
+                  <tr><td>Open prayer requests</td><td>Requests awaiting follow-up</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="analysis-source">Connect reporting to saved records before relying on visitor totals.</p>
+          </div>
+        </section>
+      </div>
+    
+    </main>
+  </div>
+  <script src="../js/main.js"></script>
+</body>
+</html>

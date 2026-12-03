@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function(){var t=localStorage.getItem('shepherdex_theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Shepherdex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#343a40" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" type="image/svg+xml" href="../icons/shepherdex-app-icon.svg" sizes="any" />
+  <link rel="apple-touch-icon" href="../icons/shepherdex-logo.jpg" />
+
+</head>
+<body class="admin-body" onload="requireAuth()">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="../icons/shepherdex-logo.jpg" class="sidebar-brand" alt="Shepherdex" />
+      <button class="btn btn-ghost sidebar-close show-mobile" onclick="toggleSidebar()" style="margin-left:auto;color:var(--gray-400);padding:0.25rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <div class="nav-group-title">Overview</div>
+        <a href="dashboard.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Dashboard
+        </a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">People</div>
+        <a href="members.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Members
+        </a>
+        <a href="visitors.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          Visitors
+        </a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Church Life</div>
+        <a href="events.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Events
+        </a>
+        <a href="ministries.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/><path d="M12 2v20"/></svg>
+          Ministries
+        </a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Pastoral</div>
+        <a href="prayer.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          Prayer Requests
+        </a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Finance & Trust</div>
+        <a href="accountability.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+          Accountability
+        </a>
+        <a href="audit.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+          Audit Log
+        </a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Knowledge</div>
+        <a href="archives.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+          Archives
+        </a>
+        <a href="intelligence.html" class="nav-link">Data Analysis</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Admin</div>
+        <a href="settings.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          Settings
+        </a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="church">Shepherdex Worldwide</div>
+      <div id="userName">Admin</div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <div class="admin-main">
+    <header class="admin-header">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button class="btn btn-ghost show-mobile" onclick="toggleSidebar()" style="padding:0.5rem;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <span class="hide-mobile" style="font-size:0.875rem;color:var(--gray-600);">Worldwide</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.5rem;">
+        <button class="btn btn-ghost btn-sm" onclick="toggleLang()" id="langBtn">EN</button>
+                <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" data-theme-icon title="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Manage your records and activity from one place.</p>
+      </div>
+
+      <div class="stats-grid">
+        <a href="members.html" class="card stat-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div class="stat-label">Active Members</div>
+              <div class="stat-value">—</div>
+              <div class="stat-change">Reporting not connected</div>
+            </div>
+            <div class="stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+          </div>
+        </a>
+        <a href="visitors.html" class="card stat-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div class="stat-label">New Visitors</div>
+              <div class="stat-value">—</div>
+              <div class="stat-change">Reporting not connected</div>
+            </div>
+            <div class="stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            </div>
+          </div>
+        </a>
+        <a href="events.html" class="card stat-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div class="stat-label">Upcoming Events</div>
+              <div class="stat-value">—</div>
+              <div class="stat-change">Reporting not connected</div>
+            </div>
+            <div class="stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+          </div>
+        </a>
+        <a href="prayer.html" class="card stat-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div class="stat-label">Open Prayer Requests</div>
+              <div class="stat-value">—</div>
+              <div class="stat-change">Reporting not connected</div>
+            </div>
+            <div class="stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Quick actions</span></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:0.5rem;">
+            <a href="visitors.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start;">Review visitor follow-up</a>
+            <a href="events.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start;">Manage events</a>
+            <a href="accountability.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start;">Record income / expense</a>
+            <a href="prayer.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start;">Prayer request queue</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Recent activity</span></div>
+          <div class="card-body" style="font-size:0.875rem;">
+            <p class="state-box" style="padding:1.5rem;">The activity feed is not connected.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../js/main.js"></script>
+  <script>
+    const u = localStorage.getItem('shepherdex_user');
+    if (u) { try { document.getElementById('userName').textContent = JSON.parse(u).name; } catch(e){} }
+  </script>
+</body>
+</html>
